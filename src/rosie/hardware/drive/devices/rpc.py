@@ -1,4 +1,5 @@
 import logging
+from typing import Any
 from xmlrpc.client import ServerProxy
 
 from rosie.hardware.drive.models import DriveReading, RpcDriveSettings
@@ -13,7 +14,7 @@ class RpcDrive:
         self.proxy = rpc_proxy
 
     def read(self) -> DriveReading | None:
-        values = self.proxy.read()
+        values: Any = self.proxy.read()  # XML-RPC results are untyped
         return None if values is None else DriveReading(*values)
 
     def set_speeds(
